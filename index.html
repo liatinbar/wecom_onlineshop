@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeComShop — ציוד סלולר ומסופים</title>
+  <link rel="canonical" href="https://inbarliat4-stack.github.io/wecom_onlineshop/" />
+  <meta property="og:url" content="https://inbarliat4-stack.github.io/wecom_onlineshop/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <a href="index.html"><img src="wecom_logo.png" alt="WeCom" height="35" /></a>
+      </div>
+<a class="cart-btn" href="cart.html">
+        <span id="cartCount">0</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+      </a>
+      <div class="search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="חיפוש מוצרים…" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-tag">מוצרים חדשים 2026</p>
+      <h1>חנות האונליין<br/>wecom</h1>
+      <p>סמארטפונים · מודמים · ראוטרים · מסופי IoT</p>
+    </div>
+  </section>
+
+  <!-- Category Pills (mobile) -->
+  <div class="cat-pills-wrap">
+    <div class="cat-pills" id="catPills"></div>
+  </div>
+
+  <!-- Main Layout -->
+  <main class="catalog-layout">
+
+    <!-- Sidebar Filters -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <button class="drawer-close-btn" id="drawerClose" aria-label="סגור">×</button>
+        <h3>סינון</h3>
+        <button class="reset-btn" id="resetFilters">איפוס</button>
+      </div>
+
+      <!-- Price -->
+      <div class="filter-group">
+        <button class="filter-group-title accordion-toggle" data-target="priceGroup">
+          <span>טווח מחיר</span>
+          <svg class="acc-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="price-range open" id="priceGroup">
+          <div class="price-bubbles">
+            <span class="price-bubble" id="priceValue">₪5,000</span>
+            <span class="price-bubble">₪0</span>
+          </div>
+          <input type="range" id="priceRange" min="0" max="5000" value="5000" step="50" />
+        </div>
+      </div>
+
+      <!-- Category -->
+      <div class="filter-group">
+        <button class="filter-group-title accordion-toggle" data-target="categoryFilters">
+          <span>קטגוריה</span>
+          <svg class="acc-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="filter-options open" id="categoryFilters"></div>
+      </div>
+
+      <!-- Brand -->
+      <div class="filter-group">
+        <button class="filter-group-title accordion-toggle" data-target="brandFilters">
+          <span>מותג</span>
+          <svg class="acc-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="filter-options open" id="brandFilters"></div>
+      </div>
+
+      <!-- Screen Size -->
+      <div class="filter-group">
+        <button class="filter-group-title accordion-toggle" data-target="screenSizeFilters">
+          <span>גודל מסך</span>
+          <svg class="acc-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="filter-options open" id="screenSizeFilters"></div>
+      </div>
+
+      <!-- Storage -->
+      <div class="filter-group">
+        <button class="filter-group-title accordion-toggle" data-target="storageFilters">
+          <span>נפח אחסון</span>
+          <svg class="acc-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="filter-options open" id="storageFilters"></div>
+      </div>
+
+    </aside>
+
+    <!-- Product Grid -->
+    <section class="catalog">
+      <div class="catalog-header">
+        <span id="resultCount"></span>
+        <div class="custom-select-wrap" id="sortWrap">
+          <button class="custom-select-btn" id="sortBtn">
+            <span id="sortLabel">מיין: מומלצים</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <ul class="custom-select-menu" id="sortMenu">
+            <li data-value="default"  class="active">מיין: מומלצים</li>
+            <li data-value="price-asc">מחיר: מהנמוך לגבוה</li>
+            <li data-value="price-desc">מחיר: מהגבוה לנמוך</li>
+            <li data-value="name-asc">שם: א–ת</li>
+            <li data-value="rating-desc">דירוג הגבוה ביותר</li>
+          </ul>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="no-results" id="noResults" style="display:none">
+        לא נמצאו מוצרים התואמים לסינון. <button onclick="resetAll()">נקה סינונים</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Loved Products Section -->
+  <section class="loved-section">
+    <div class="loved-inner">
+      <div class="loved-header">
+        <div>
+          <p class="loved-tag">בחירת הלקוחות</p>
+          <h2 class="loved-title">המוצרים שהלקוחות שלנו הכי אוהבים</h2>
+        </div>
+        <div class="loved-arrows">
+          <button class="arrow-btn" id="lovedPrev" aria-label="הקודם">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="arrow-btn" id="lovedNext" aria-label="הבא">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="loved-track-wrap">
+        <div class="loved-track" id="lovedTrack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="productModal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <p>&copy; 2026 WeCom. כל הזכויות שמורות.</p>
+  </footer>
+
+  <!-- Drawer Backdrop -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- Bottom Navigation (mobile) -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="bottom-nav-item active">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>ראשי</span>
+    </a>
+    <button class="bottom-nav-item" id="searchNavBtn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <span>חיפוש</span>
+    </button>
+    <button class="bottom-nav-item" id="filterNavBtn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/>
+      </svg>
+      <span>סינון</span>
+    </button>
+    <a href="cart.html" class="bottom-nav-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      <span>עגלה (<span id="bottomCartCount">0</span>)</span>
+    </a>
+  </nav>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
