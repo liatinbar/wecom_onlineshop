@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0082fb"/>
+      <stop offset="100%" stop-color="#0064d0"/>
+    </linearGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="18" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <!-- Background -->
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <!-- Glow circle -->
+  <circle cx="200" cy="180" r="130" fill="rgba(255,255,255,0.04)" filter="url(#soft)"/>
+  <!-- Device shape -->
+  
+    <rect x="110" y="135" width="180" height="90" rx="20" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+    <circle cx="165" cy="180" r="28" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+    <circle cx="235" cy="180" r="28" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+    <circle cx="165" cy="180" r="18" fill="rgba(255,255,255,0.08)"/>
+    <circle cx="235" cy="180" r="18" fill="rgba(255,255,255,0.08)"/>
+    <path d="M193 180 L207 180" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>
+    <path d="M110 175 Q90 175 85 185 Q80 195 85 205 L110 205" stroke="rgba(255,255,255,0.35)" stroke-width="2" fill="none"/>
+    <path d="M290 175 Q310 175 315 185 Q320 195 315 205 L290 205" stroke="rgba(255,255,255,0.35)" stroke-width="2" fill="none"/>
+    
+  <!-- Brand label -->
+  <text x="200" y="316" font-family="Arial,sans-serif" font-size="13" font-weight="700"
+        fill="rgba(255,255,255,0.55)" text-anchor="middle" letter-spacing="2">META</text>
+  <!-- Product name -->
+  <text x="200" y="342" font-family="Arial,sans-serif" font-size="18" font-weight="800"
+        fill="white" text-anchor="middle">Meta Quest 3</text>
+  <!-- Spec line -->
+  <text x="200" y="364" font-family="Arial,sans-serif" font-size="12" font-weight="400"
+        fill="rgba(255,255,255,0.65)" text-anchor="middle">512GB · VR</text>
+</svg>
