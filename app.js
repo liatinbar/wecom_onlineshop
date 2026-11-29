@@ -430,3 +430,13 @@ async function syncInventoryBackground() {
     // Silently ignore — server may not be running
   }
 }
+
+// Hero button: filter to smartphones and scroll to the products, like the live site's category link
+document.querySelector("[data-hero-cat]")?.addEventListener("click", (e) => {
+  e.preventDefault();
+  const cat = e.currentTarget.dataset.heroCat;
+  const pill = document.querySelector(`.cat-pill[data-cat="${cat}"]`);
+  if (pill) pill.click();
+  else { const cb = document.querySelector(`input[data-value="${cat}"]`); if (cb && !cb.checked) cb.click(); }
+  document.getElementById("productGrid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+});

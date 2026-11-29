@@ -56,15 +56,176 @@ header {
   font-size: .75rem; font-weight: 700; order: -1;
 }
 
-/* ─── Hero ─────────────────────────────────────────────────────── */
-.hero {
-  background: linear-gradient(163.87deg, rgb(255, 196, 176) 4.55%, rgb(255, 158, 127) 13.59%, rgb(255, 61, 0) 100%);
-  color: #fff; padding: 64px 24px;
-  display: flex; align-items: center; justify-content: center; text-align: center;
+/* ─── Hero (copied from the live site's shop.css) ───────────── */
+.wecom-home-hero {
+	position: relative;
+	overflow: hidden;
+	background: #e9ebee; /* the crop's grey, shown until the image paints */
+	height: 300px;
 }
-.hero-tag { font-family: 'Rubik', sans-serif; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; opacity: .75; margin-bottom: 12px; }
-.hero h1 { font-family: 'Rubik', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.25; margin-bottom: 16px; }
-.hero p { font-size: 1rem; opacity: .85; margin-bottom: 20px; }
+
+.wecom-home-hero__bg,
+.wecom-home-hero__bg img {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.wecom-home-hero__bg img {
+	object-fit: cover;
+	object-position: right center; /* keep the phones; crop the empty left */
+}
+
+.wecom-home-hero__content {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center; /* centred vertically */
+	align-items: center;     /* centred within the clear strip, left of the phones */
+	gap: 14px;
+	text-align: center;
+	/* Centre the copy in the BANNER, not merely in the gap beside the phones — on a
+	   normal-to-wide desktop the phones sit far enough right that the banner centre
+	   still clears them, which is what reads as "centred". The catch is narrower
+	   desktops: the phones are a fixed ~604px-wide slab pinned to the right (the art
+	   is 1920×300, shown 1:1 and right-pinned up to a 1920px viewport), so below
+	   ~1800px a banner-centred block would run into them. The right padding handles
+	   both: 56px (symmetric → true banner centre) on wide screens, growing on
+	   narrower ones to push the block left just enough to stay clear. 1860px is the
+	   crossover — the width at which the centred copy's right edge reaches the
+	   phones; the calc re-reserves the deficit below it. Physical right/left on
+	   purpose (RTL `inline-end` would resolve to the left). */
+	padding-right: max(56px, calc(1860px - 100vw));
+	padding-left: 56px;
+}
+
+/* The copy block. align-items:center on the content box centres THIS box, and it
+   shrinks to its widest line (the description), so its position is unchanged. The
+   lines then right-align to that box's edge — the description's right edge — so
+   the title and button sit flush-right beneath it instead of centred, while the
+   block as a whole stays put. gap:inherit carries the per-breakpoint spacing the
+   content box already defines. */
+.wecom-home-hero__copy {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start; /* RTL: cross-start = the visual RIGHT edge */
+	gap: inherit;
+	text-align: right;
+}
+
+.wecom-home-hero__title {
+	margin: 0;
+	color: #FF3D00;
+	font-weight: 800;
+	line-height: 1.1;
+	font-size: 44px;
+}
+
+/* Inner pages (cart/checkout/order-pay) reuse the banner with the page title in
+   its place — a heading, so navy rather than the marketing orange. */
+.wecom-home-hero__title--page {
+	color: #3E445E;
+}
+
+.wecom-home-hero__sub {
+	margin: 0;
+	color: #3E445E;
+	font-weight: 700;
+	line-height: 1.15;
+	font-size: 30px;
+}
+
+.wecom-home-hero__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 8px;
+	padding: 13px 32px;
+	background: #FF3D00;
+	color: #FFFFFF;
+	font-weight: 700;
+	font-size: 22px;
+	line-height: 1;
+	border-radius: 8px;
+	text-decoration: none;
+	transition: background-color .15s ease, transform .1s ease;
+}
+
+.wecom-home-hero__btn:hover {
+	background: #E63600;
+	color: #FFFFFF;
+}
+
+.wecom-home-hero__btn:active {
+	transform: translateY(1px);
+}
+
+.wecom-home-hero__btn svg {
+	flex-shrink: 0;
+}
+
+/* Tablet treatment runs up to 1280px, not 1024. Between ~1025 and ~1215 the
+   desktop band-centred copy would be squeezed into a strip too narrow for the
+   30px line, wrapping it to four lines that overflow the band. The phones are a
+   fixed-width slab, so a narrow desktop simply has no room for the big centred
+   copy — the (smaller, proven) tablet layout is the right fit there. The
+   <picture> tablet source matches this breakpoint. */
+@media (max-width: 1280px) {
+	.wecom-home-hero {
+		height: 220px;
+	}
+
+	.wecom-home-hero__content {
+		padding-right: 330px;
+		padding-left: 36px;
+		gap: 10px;
+	}
+
+	.wecom-home-hero__title {
+		font-size: 32px;
+	}
+
+	.wecom-home-hero__sub {
+		font-size: 21px;
+	}
+
+	.wecom-home-hero__btn {
+		font-size: 18px;
+		padding: 11px 26px;
+		margin-top: 6px;
+	}
+}
+
+@media (max-width: 600px) {
+	/* Winged for mobile: a shorter band lets object-fit scale the crop down a
+	   touch, shrinking the phones' fixed pixel zone so the larger copy clears
+	   them. The phones still read; the empty left is still cropped. */
+	.wecom-home-hero {
+		height: 164px;
+	}
+
+	.wecom-home-hero__content {
+		padding-right: 50%;
+		padding-left: 16px;
+		gap: 5px;
+	}
+
+	.wecom-home-hero__title {
+		font-size: 20px;
+	}
+
+	.wecom-home-hero__sub {
+		font-size: 14px;
+	}
+
+	.wecom-home-hero__btn {
+		font-size: 15px;
+		padding: 9px 18px;
+		margin-top: 4px;
+	}
+}
+.wecom-home-hero, .wecom-home-hero * { font-family: 'Rubik', sans-serif; }
 .back-link {
   display: inline-flex; align-items: center; gap: 10px;
   color: #fff; text-decoration: none; font-weight: 700;
@@ -1013,7 +1174,6 @@ footer { text-align: center; padding: 40px; color: var(--muted); font-size: .85r
   .search-bar { order: 2; flex: 1; max-width: none; margin-left: auto; }
   .cart-btn   { display: none; }
 
-  .hero { padding: 40px 16px; }
   main.catalog-layout { margin: 16px auto; padding: 0 16px; gap: 16px; }
 
   /* Sidebar → fixed bottom drawer (out of grid flow) */
@@ -1058,10 +1218,7 @@ footer { text-align: center; padding: 40px; color: var(--muted); font-size: .85r
 }
 
 /* ─── Phone (≤480px) ─────────────────────────────────────────────────────── */
-@media (max-width: 480px) {
-  .hero    { padding: 28px 16px; }
-  .hero h1 { font-size: 1.8rem; }
-  .hero p  { font-size: .9rem; }
+@media (max-width: 480px) {
 
   .product-grid { gap: 8px; }
   .product-body { padding: 10px; gap: 3px; }
