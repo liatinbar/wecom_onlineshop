@@ -179,7 +179,6 @@ app.get("/api/status", (req, res) => {
 // ─── Start ─────────────────────────────────────────────────────────────────
 app.listen(PORT, () => {
   console.log(`\n  WeCom server running at http://localhost:${PORT}`);
-  console.log(`  Production URL: https://onlineshop.wecom.co.il`);
   console.log(`  Sync endpoint: http://localhost:${PORT}/api/sync`);
   console.log(`  Status:        http://localhost:${PORT}/api/status\n`);
 });
