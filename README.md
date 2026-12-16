@@ -8,7 +8,7 @@ Designed and built by **Liat Inbar Reis**.
 
 > **This is an early version.** The design of the shop in the [wecom online demo](https://liatinbar.github.io/wecom-demo/shop/) is based on this prototype, and that demo replaces it. See the [case study](https://liatinbar.github.io/portfolio/work/wecom.html) for the full project.
 
-> This prototype is not the live wecom shop and is not connected to it. Prices, stock and reviews are sample data.
+> The design of the [live wecom shop](https://shop.we-com.co.il/) builds on this prototype. This repository isn't connected to the live shop, and its prices, stock and reviews are sample data.
 
 ## What works
 
